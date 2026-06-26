@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0D1A1F"/>
+  <path d="M0 500C170 420 265 545 440 470C640 384 733 176 930 210C1063 233 1119 326 1200 286V630H0Z" fill="#114C5A" opacity="0.55"/>
+  <circle cx="930" cy="128" r="170" fill="#FFC801" opacity="0.12"/>
+  <circle cx="1030" cy="410" r="210" fill="#FF9932" opacity="0.11"/>
+  <rect x="88" y="94" width="88" height="88" rx="22" fill="#FFC801"/>
+  <circle cx="132" cy="122" r="8" fill="#0D1A1F" opacity="0.9"/>
+  <circle cx="112" cy="154" r="8" fill="#0D1A1F" opacity="0.7"/>
+  <circle cx="152" cy="154" r="8" fill="#0D1A1F" opacity="0.7"/>
+  <path d="M132 130 112 148M132 130l20 18M112 154h40" stroke="#0D1A1F" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <text x="88" y="285" fill="#F1F6F4" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="800">NeuralFlow AI</text>
+  <text x="88" y="365" fill="#FFC801" font-family="Inter, Arial, sans-serif" font-size="50" font-weight="700">Next-Gen Data Automation Platform</text>
+  <text x="88" y="445" fill="#D9E8E2" font-family="Inter, Arial, sans-serif" font-size="32">AI-native pipelines, real-time analytics, and enterprise scale.</text>
+</svg>

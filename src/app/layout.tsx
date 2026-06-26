@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: 'NeuralFlow AI — Next-Gen Data Automation Platform',
     description: 'Transform your data workflows with AI-powered automation, real-time analytics, and intelligent pipelines.',
     siteName: 'NeuralFlow AI',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'NeuralFlow AI Platform' }],
+    images: [{ url: '/og-image.svg', width: 1200, height: 630, alt: 'NeuralFlow AI Platform' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'NeuralFlow AI — Next-Gen Data Automation Platform',
     description: 'Transform your data workflows with AI-powered automation, real-time analytics, and intelligent pipelines.',
-    images: ['/og-image.png'],
+    images: ['/og-image.svg'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
 };
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://neuralflow.ai" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
       <body>
         {/* Page Loader — exits within 500ms budget */}
