@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Brand Color Palette (exact asset hex codes) ── */
+  --col-bg:             #0D1A1F;          /* deep oceanic base */
+  --col-surface:        #172B36;          /* Oceanic Noir */
+  --col-surface-2:      #1E3545;          /* Oceanic Noir lifted */
+  --col-border:         #1E3545;
+  --col-border-soft:    rgba(209,232,226,0.12);
+
+  --col-accent:         #FFC801;          /* Forsythia */
+  --col-accent-2:       #FF9932;          /* Deep Saffron */
+  --col-accent-teal:    #114C5A;          /* Nocturnal Expedition */
+  --col-accent-glow:    rgba(255,200,1,0.15);
+  --col-accent-glow-2:  rgba(255,153,50,0.12);
+
+  --col-text-primary:   #F1F6F4;          /* Arctic Powder */
+  --col-text-secondary: #D9E8E2;          /* Mystic Mint */
+  --col-text-muted:     rgba(217,232,226,0.5);
+
+  --col-success:        #D9E8E2;
+  --col-warning:        #FF9932;
+
+  --col-gradient: linear-gradient(135deg, #FFC801 0%, #FF9932 60%, #114C5A 100%);
+  --col-gradient-hero: linear-gradient(135deg, #FFC801 0%, #FF9932 100%);
+
+  /* ── Typography ── */
+  --font-display: 'JetBrains Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+
+  /* ── Spacing ── */
+  --section-padding: clamp(4rem, 8vw, 8rem);
+
+  /* ── Animation timings (per spec) ── */
+  --dur-micro:   150ms;
+  --dur-hover:   200ms;
+  --dur-layout:  350ms;
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--col-bg);
+  color: var(--col-text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Page Loader — fades out within 500ms budget ── */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--col-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: loaderFadeOut 200ms var(--ease-out) 400ms forwards;
+}
+
+.loader-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--col-border);
+  border-top-color: var(--col-accent);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes loaderFadeOut {
+  to { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+
+/* ── Entry Animations (all within 500ms total) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 0.7; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+.animate-fadeUp  { animation: fadeUp  400ms var(--ease-out) both; }
+.animate-fadeIn  { animation: fadeIn  400ms var(--ease-out) both; }
+.animate-scaleIn { animation: scaleIn 400ms var(--ease-out) both; }
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* ── Layout ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+/* ── Gradient Text (Forsythia → Deep Saffron) ── */
+.gradient-text {
+  background: var(--col-gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: var(--col-surface);
+  border: 1px solid var(--col-border-soft);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    box-shadow   var(--dur-hover) var(--ease-out),
+    transform    var(--dur-hover) var(--ease-out);
+}
+.glass-card:hover {
+  border-color: var(--col-accent);
+  box-shadow: 0 0 32px var(--col-accent-glow);
+  transform: translateY(-2px);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--col-accent);
+  color: var(--col-surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition:
+    opacity    var(--dur-hover) var(--ease-out),
+    transform  var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-hover) var(--ease-out);
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(255,200,1,0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 27px;
+  background: transparent;
+  color: var(--col-text-primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1px solid var(--col-border-soft);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    background   var(--dur-hover) var(--ease-out),
+    transform    var(--dur-hover) var(--ease-out);
+}
+.btn-secondary:hover {
+  border-color: var(--col-accent);
+  background: var(--col-accent-glow);
+  transform: translateY(-1px);
+}
+
+/* ── Section Label ── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255,200,1,0.1);
+  border: 1px solid rgba(255,200,1,0.25);
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--col-accent);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Glow Orb ── */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--col-bg); }
+::-webkit-scrollbar-thumb  { background: var(--col-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--col-accent); }
+
+/* ── sr-only ── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+
+@media (max-width: 768px) {
+  :root { --section-padding: clamp(3rem, 6vw, 5rem); }
+}
